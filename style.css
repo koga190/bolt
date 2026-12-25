@@ -1,0 +1,282 @@
+/*==================================================
+  基本設定・画面幅
+==================================================*/
+* {
+    box-sizing:border-box;
+}
+
+html {
+    color-scheme:light;
+}
+
+body {
+    margin:0;
+    background:#F5F8D0;
+    color:#333;
+    font-family:Meiryo,system-ui,sans-serif;
+}
+
+main {
+    width:100%;
+    max-width:370px;
+    margin:auto;
+    padding:12px 14px;
+}
+
+/*==================================================
+  タイトル
+==================================================*/
+h1 {
+    text-align:center;
+    font-size:clamp(24px,7vw,30px);
+    color:#263B4B;
+    margin:4px 0 14px;
+}
+
+/*==================================================
+  ボルト種類
+==================================================*/
+fieldset {
+    display:flex;
+    gap:8px;
+    border:1px solid #999;
+    border-radius:8px;
+    padding:8px;
+    margin:0 0 12px;
+}
+
+fieldset label {
+    position:relative;
+    flex:1;
+    text-align:center;
+    background:white;
+    border:1px solid #999;
+    border-radius:6px;
+    padding:10px 0;
+    cursor:pointer;
+}
+
+fieldset input {
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+}
+
+fieldset label:has(input:checked) {
+    background:#3478C8;
+    color:white;
+}
+
+fieldset label:has(input:disabled) {
+    background:#E8EADF;
+    color:#888;
+    cursor:default;
+}
+
+fieldset label:has(input:focus-visible) {
+    outline:2px solid #003E74;
+}
+
+/*==================================================
+  呼び径
+==================================================*/
+.径 {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:12px;
+}
+
+select,input,button {
+    font:inherit;
+    color:#333;
+}
+
+/*==================================================
+  入力部品
+==================================================*/
+select {
+    flex:1;
+    min-width:0;
+    background:#fff;
+    border:1px solid #999;
+    border-radius:6px;
+    height:44px;
+    font-size:22px;
+    padding:4px 10px;
+}
+
+/*==================================================
+  締付け長さ入力欄
+==================================================*/
+.入力枠 {
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border:1px solid #999;
+    border-radius:6px;
+    min-height:48px;
+    margin:5px 0 12px;
+    padding:4px 8px;
+    gap:5px;
+}
+
+.入力枠 input {
+    min-width:0;
+    flex:1;
+    width:100%;
+    border:0;
+    background:#fff;
+    font-size:22px;
+    padding:4px 0;
+}
+
+.入力枠:focus-within {
+    outline:2px solid #3478C8;
+}
+
+/* 内側の黒枠だけを消し、外側の青枠を維持 */
+#板厚:focus {
+    outline: none;
+}
+
+#合計表示 {
+    font-size:22px;
+    white-space:nowrap;
+}
+
+/*==================================================
+  スマホ用テンキー
+==================================================*/
+.テンキー {
+    display:none;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:repeat(4,48px);
+    gap:7px;
+    background:#DDE2E8;
+    padding:7px;
+    border-radius:8px;
+}
+
+/*==================================================
+  共通ボタン
+==================================================*/
+button {
+    background:#fff;
+    border:1px solid #999;
+    border-radius:6px;
+    min-height:44px;
+    cursor:pointer;
+    touch-action:manipulation;
+}
+
+button:active {
+    filter:brightness(.9);
+}
+
+.テンキー button {
+    font-size:25px;
+}
+
+.テンキー [data-key=enter] {
+    grid-column:4;
+    grid-row:3 / span 2;
+    background:#3478C8;
+    color:white;
+    font-size:18px;
+}
+
+.テンキー [data-key=back] {
+    background:#EDF0F4;
+}
+
+.テンキー [data-key=clear] {
+    background:#F6E2D8;
+}
+
+/*==================================================
+  PC操作ボタン
+==================================================*/
+.PC操作 {
+    display:flex;
+    gap:8px;
+}
+
+.PC操作 button {
+    flex:1;
+}
+
+#計算 {
+    background:#3478C8;
+    color:white;
+}
+
+/*==================================================
+  計算内訳・結果
+==================================================*/
+#内訳 {
+    font-size:15px;
+    text-align:center;
+    min-height:22px;
+    margin:12px 0 8px;
+}
+
+#結果 {
+    display:block;
+    min-height:60px;
+    background:#E1F1FA;
+    color:#003E74;
+    border:1px solid #999;
+    border-radius:6px;
+    padding:12px 4px;
+    text-align:center;
+    font-size:clamp(22px,6vw,28px);
+    font-weight:bold;
+    white-space:nowrap;
+    font-size:clamp(16px,5.5vw,25px);
+    overflow-x:auto;
+    margin:5px 0 10px;
+}
+
+#複写 {
+    width:100%;
+}
+
+button:disabled {
+    opacity:.5;
+}
+
+/*==================================================
+  案内表示
+==================================================*/
+#案内 {
+    font-size:14px;
+    color:#854000;
+    margin:6px 0;
+    min-height:18px;
+}
+
+/*==================================================
+  スマホ表示切替
+==================================================*/
+body.mobile .テンキー {
+    display:grid;
+}
+
+body.mobile .PC操作,body.mobile #複写 {
+    display:none;
+}
+
+body.mobile .入力枠 input {
+    cursor:default;
+}
+
+/*==================================================
+  バージョン表示
+==================================================*/
+footer {
+    text-align:right;
+    font-size:11px;
+    color:#777;
+}

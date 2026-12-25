@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- 基本設定・アイコン・外部ファイル -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ボルト長さ計算</title>
+    <link rel="icon" href="BOLT.ico">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <!-- PWAの設定 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#F5F8D0">
+    <script src="pwa.js?v=15" defer></script>
+    <link rel="stylesheet" href="style.css?v=14">
+    <script src="app.js?v=14" defer></script>
+</head>
+<body data-version="15">
+    <main>
+        <!-- 画面タイトル -->
+        <h1>ボルト長さ計算</h1>
+
+        <!-- ボルト種類 -->
+        <fieldset>
+            <legend>ボルトの種類</legend>
+            <label><input type="radio" name="種類" value="TC" checked>TC</label>
+            <label><input type="radio" name="種類" value="HTB">HTB</label>
+            <label><input type="radio" name="種類" value="TB">TB</label>
+        </fieldset>
+        <!-- 呼び径 -->
+        <div class="径">
+            <label for="呼び径">呼び径</label>
+            <select id="呼び径"><option value="20">M20</option></select>
+        </div>
+        <!-- 締付け長さ・合計表示 -->
+        <label for="板厚">締付け長さ（mm）</label>
+        <div class="入力枠">
+            <input id="板厚" type="text" value="" placeholder="12,20,19" autocomplete="off" maxlength="1024">
+            <span id="合計表示"></span>
+        </div>
+        <!-- スマホ用テンキー -->
+        <div class="テンキー" id="テンキー" aria-label="入力テンキー">
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="back" aria-label="末尾一文字消去">&lt;&lt;</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="clear">C</button>
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="enter">Enter</button>
+            <button data-key="0">0</button>
+            <button data-key=".">.</button>
+            <button data-key=",">,</button>
+        </div>
+        <!-- PC用操作ボタン -->
+        <div class="PC操作">
+            <button id="計算">計算</button>
+            <button id="クリア">クリア</button>
+        </div>
+
+        <!-- 計算結果・案内 -->
+        <p id="内訳"></p>
+        <label>採用ボルト長さ</label>
+        <output id="結果" aria-live="polite"></output>
+        <button id="複写" disabled>結果をコピー</button>
+        <p id="案内" role="status"></p>
+        <footer>Ver.15</footer>
+    </main>
+</body>
+</html>
